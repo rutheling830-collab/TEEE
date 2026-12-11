@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>桌面网页登录页调研</title>
+  <style>
+    :root { font: 15px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; color: #182341; background: #eef2f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1320px; margin: auto; padding: 40px 28px 72px; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 47px); line-height: 1.2; letter-spacing: -.025em; }
+    h2 { margin: 0; font-size: 24px; line-height: 1.3; }
+    h3 { margin: 0; font-size: 19px; }
+    p { margin: 8px 0 0; }
+    .intro { margin-top: 14px; max-width: 77ch; color: #475675; }
+    .takeaway { margin-top: 26px; border-left: 4px solid #4157a9; padding: 12px 16px; background: #e3eaf7; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 24px; }
+    a { color: #294394; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #263783; outline-offset: 4px; }
+    section { margin-top: 40px; }
+    .section-intro { color: #475675; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    article { background: #fff; border: 1px solid #d6deeb; }
+    article > div { padding: 16px 18px 18px; }
+    .shot { display: block; background: #f5f7fa; }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+    .meta { color: #475675; font-size: 14px; }
+    .links { margin-top: 12px; display: flex; gap: 8px 17px; flex-wrap: wrap; }
+    .notes { padding: 10px 18px; background: #fff; border: 1px solid #d6deeb; margin-top: 14px; }
+    .notes p { margin: 8px 0; }
+    ol { padding-left: 1.4em; }
+    li + li { margin-top: 8px; }
+    @media (max-width: 760px) { main { padding: 25px 16px 48px; } .grid { grid-template-columns: 1fr; } section { margin-top: 30px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>桌面网页登录页调研</h1>
+    <p class="intro">2026 年 12 月 8 日 · 5 个真实登录入口 · 8 张截图。调研对象是桌面端企业平台的登录首屏，项目基准为 1440px。样本按可见布局归类，原图保留浏览器采集尺寸。</p>
+    <p class="takeaway"><strong>对一体化集成管理平台的启发。</strong> 首版面向已有平台账号的用户，以用户名和密码作为唯一的登录方式。品牌区通过企业标识和轨道视觉表达行业身份，表单区讲清字段、错误和下一步。</p>
+    <nav aria-label="调研分类">
+      <a href="#rail">行业实景型</a>
+      <a href="#split">双区分栏型</a>
+      <a href="#form">居中任务型</a>
+      <a href="#interaction">交互证据</a>
+      <a href="#direction">本项目取舍</a>
+    </nav>
+  </header>
+
+  <section id="rail">
+    <h2>行业实景型</h2>
+    <p class="section-intro">两种铁路业务入口都把铁路照片放在首屏，品牌识别来自照片、企业标识及主按钮颜色。</p>
+    <div class="grid">
+      <article>
+        <a class="shot" href="screenshots/china-railway.jpg"><img src="screenshots/china-railway.jpg" alt="国铁采购平台登录，铁路货运实景大图上的右侧白色面板"></a>
+        <div>
+          <h3>国铁采购平台 · 从国铁商城进入</h3>
+          <p class="meta">铁路供应链 · 全幅照片与右侧表单 · 1280 × 720</p>
+          <p>白色页头放铁路标识，列车和线路占据首屏大部分面积。右侧白面板用蓝色标出当前登录方式和主按钮，默认手机登录，还可以切换随机码和证书。</p>
+          <p class="links"><a href="screenshots/china-railway.jpg">查看手机登录原图</a><a href="screenshots/china-railway-code.jpg">查看随机码登录原图</a><a href="https://mall.95306.cn/mall-view/">官网入口</a></p>
+        </div>
+      </article>
+      <article>
+        <a class="shot" href="screenshots/bnsf.jpg"><img src="screenshots/bnsf.jpg" alt="BNSF 客户登录，橙色标识与远山列车照片，白底表单居中"></a>
+        <div>
+          <h3>BNSF Railway · 客户登录</h3>
+          <p class="meta">铁路货运 · 横幅照片与居中表单 · 938 × 646</p>
+          <p>顶部白底橙标醒目，山景和机车照片形成身份背景。白色表单压在横幅前，橙色贯穿标题和按钮。首屏密码框呈禁用状态，登录和注册按钮并排同色。</p>
+          <p class="links"><a href="screenshots/bnsf.jpg">查看原图</a><a href="https://bnsf.com/contact">官网客户入口</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="split">
+    <h2>双区分栏型</h2>
+    <p class="section-intro">表单与产品介绍分别占一个区域。这两页可参考信息分区和按钮层级。</p>
+    <div class="grid">
+      <article>
+        <a class="shot" href="screenshots/salesforce.jpg"><img src="screenshots/salesforce.jpg" alt="Salesforce 左侧是电子邮件登录，右侧是产品介绍和试用按钮"></a>
+        <div>
+          <h3>Salesforce</h3>
+          <p class="meta">企业 CRM · 左表单、右产品介绍 · 1280 × 720</p>
+          <p>灰白背景上的左栏收纳品牌、电子邮件输入和继续按钮。右栏用深蓝大标题、产品人物图和试用按钮承接介绍。当前首屏先询问身份，另有用户名入口。</p>
+          <p class="links"><a href="screenshots/salesforce.jpg">查看邮件入口原图</a><a href="screenshots/salesforce-username.jpg">查看用户名入口原图</a><a href="https://login.salesforce.com/">官网登录</a></p>
+        </div>
+      </article>
+      <article>
+        <a class="shot" href="screenshots/tencent-email.jpg"><img src="screenshots/tencent-email.jpg" alt="腾讯云灰蓝背景，白色登录面板选中邮箱登录，右侧为产品信息"></a>
+        <div>
+          <h3>腾讯云</h3>
+          <p class="meta">云服务平台 · 登录面板与右侧产品信息 · 1440 × 900</p>
+          <p>白色面板用标签区分微信和邮箱，其他方式集中放在底部。切到邮箱后出现账号、密码、显隐入口及蓝色登录按钮。灰蓝几何背景跨过两区。</p>
+          <p class="links"><a href="screenshots/tencent-email.jpg">查看邮箱登录原图</a><a href="https://cloud.tencent.com/login">官网登录</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="form">
+    <h2>居中任务型</h2>
+    <p class="section-intro">居中的窄卡定义操作区域。插图和辅助入口处在视觉边缘。</p>
+    <div class="grid">
+      <article>
+        <a class="shot" href="screenshots/atlassian.jpg"><img src="screenshots/atlassian.jpg" alt="Atlassian 居中邮件表单，上方是品牌标识，下方排列其他登录方式"></a>
+        <div>
+          <h3>Atlassian</h3>
+          <p class="meta">企业协作工具 · 中轴窄表单与两侧插图 · 1265 × 712</p>
+          <p>白卡内品牌、电子邮件标签和蓝色继续按钮垂直排列。通行密钥与第三方入口排在主动作之后，左右下方插图给中间的表单留出空间。</p>
+          <p class="links"><a href="screenshots/atlassian.jpg">查看默认页原图</a><a href="https://id.atlassian.com/login">官网登录</a></p>
+        </div>
+      </article>
+      <article id="interaction">
+        <a class="shot" href="screenshots/atlassian-empty.jpg"><img src="screenshots/atlassian-empty.jpg" alt="Atlassian 空提交后，电子邮件输入框下方出现图标和输入电子邮件地址的文字提示"></a>
+        <div>
+          <h3>交互证据 · Atlassian 空值反馈</h3>
+          <p class="meta">同一入口的操作后状态 · 1265 × 712</p>
+          <p>留空并点击「继续」后，焦点在电子邮件输入框，框下出现图标和「输入电子邮件地址」。用户可以在当前位置补填。这是登录页必填反馈可直接参考的模式。</p>
+          <p class="links"><a href="screenshots/atlassian-empty.jpg">查看报错原图</a><a href="https://id.atlassian.com/login">官网登录</a></p>
+        </div>
+      </article>
+    </div>
+    <div class="notes">
+      <p><strong>同页切换。</strong> 腾讯云由微信切到邮箱，仍在同一页，操作区从扫码变为账号与密码。国铁采购平台由手机切到随机码后也替换表单字段。这些切换属于标杆自身的业务场景，本项目参考其分区和表单布局。</p>
+      <p><strong>本次验证范围。</strong> 实拍包含公开首屏、登录方式切换和 Atlassian 必填反馈。实际账户登录、服务端失败、读屏表现及夜间模式留待相应环境验证。Railinc 实时入口返回 403，样本采用能够打开的两个铁路行业入口。</p>
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2>用到本项目的设计判断</h2>
+    <ol>
+      <li><strong>品牌区可采用深藏蓝与轨道分岔视觉。</strong> 两个铁路样本都用真实铁路场景建立行业识别。本项目可以将线路形态转化为自有的静态图形，结合企业标识和平台名称。浅色、夜间稿共用这一视觉语言。</li>
+      <li><strong>表单只提供用户名和密码登录。</strong> 参考分栏样本把品牌信息放在独立区域。表单包含常驻字段标签、密码显隐、登录按钮和就地反馈，浅色与夜间切换作为页面显示偏好入口。</li>
+      <li><strong>错误反馈按 Atlassian 的位置关系设计。</strong> 字段上方保留常驻标签，错误文字放到对应字段下方，保留清晰的焦点与图标提示。不同主题使用各自的语义色，去色后依然看得懂。</li>
+      <li><strong>首版推荐分栏。</strong> 方向以「深藏蓝品牌区＋独立表单表面」试排。居中表单加边缘轨道图形可用于第二个低保真方向，验证品牌表达和表单聚焦的取舍。</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
