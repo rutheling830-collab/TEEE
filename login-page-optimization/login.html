@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户登录 · 一体化集成管理平台</title>
+  <style>
+    :root {
+      --button: #196cbb;
+      --button-hover: #144674;
+      --button-down: #061f35;
+      --button-disabled: #63809a;
+      --field-light: #dcecf9;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      color: #e8f4ff;
+      background: #1769af;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      isolation: isolate;
+      background: url("./login-background.png") center bottom / cover no-repeat;
+    }
+
+    .background-video {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      pointer-events: none;
+    }
+
+    .brand { padding: 32px; }
+    .brand img { display: block; width: 187px; height: 60px; object-fit: contain; transition: opacity 180ms ease; }
+    .brand-logo-arriving .brand img { opacity: 0; }
+    .brand-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      pointer-events: none;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 444px) minmax(0, 455px);
+      align-items: start;
+      gap: 60px;
+      max-width: 1023px;
+      margin: 49px auto 0;
+      padding: 0 32px 64px;
+      transform: translateX(10px);
+    }
+
+    .intro { padding-top: 108px; }
+    h1 { margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.325; }
+    .systems { margin: 36px 0 34px; padding: 0; list-style: none; }
+    .systems li { margin: 0 0 12px; font-size: 14px; line-height: 22px; }
+    .systems li::before { content: "·"; margin-inline-end: 0.45em; font-weight: bold; }
+    .capabilities { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .capabilities li {
+      padding: 3px 9px;
+      border: 1px solid rgb(225 244 255 / 17%);
+      border-radius: 7px;
+      background: linear-gradient(rgb(218 239 255 / 30%), rgb(218 239 255 / 14%));
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .intro h1, .systems, .capabilities li {
+        animation: intro-enter 480ms cubic-bezier(0.22, 0.65, 0.25, 1) var(--enter-delay) backwards;
+      }
+
+      .intro h1 { --enter-distance: 12px; --enter-delay: 0ms; }
+      .systems { --enter-distance: 8px; --enter-delay: 150ms; }
+      .capabilities li { --enter-distance: 5px; --enter-delay: 340ms; }
+      .capabilities li:nth-child(2) { --enter-delay: 395ms; }
+      .capabilities li:nth-child(3) { --enter-delay: 450ms; }
+      .capabilities li:nth-child(4) { --enter-delay: 505ms; }
+      .capabilities li:nth-child(5) { --enter-delay: 560ms; }
+
+      .brand-logo-arriving:not(.brand-intro-docking) :is(.intro h1, .systems, .capabilities li) {
+        animation-play-state: paused;
+      }
+
+      @keyframes intro-enter {
+        from { opacity: 0; transform: translateY(var(--enter-distance)); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    .login {
+      padding: 33px;
+      border: 1px solid rgb(211 236 255 / 36%);
+      border-radius: 16px;
+      background: rgb(123 190 249 / 71%);
+      box-shadow: inset 0 1px rgb(230 245 255 / 24%), 0 0 40px rgb(14 48 163 / 60%);
+    }
+
+    h2 { margin: 0 0 32px; color: white; font-size: 32px; line-height: 42px; text-align: center; }
+    form { display: grid; gap: 32px; }
+    .field {
+      position: relative;
+      min-width: 0;
+      color: #dceeff;
+    }
+
+    .field label {
+      position: absolute;
+      z-index: 1;
+      inset: 15px auto auto 33px;
+      font-size: 20px;
+      line-height: 26px;
+      transform-origin: left top;
+      transition: transform 280ms cubic-bezier(0.22, 0.65, 0.25, 1), color 280ms ease;
+      pointer-events: none;
+    }
+
+    .field input {
+      display: block;
+      width: 100%;
+      height: 56px;
+      padding: 0 32px;
+      border: 1px solid #456d91;
+      border-radius: 36px;
+      outline: none;
+      background: rgb(35 88 139 / 21%);
+      color: #263745;
+      font: inherit;
+      font-size: 20px;
+    }
+
+    .password input { padding-inline-end: 72px; }
+    .field:has(input:focus, input:not(:placeholder-shown)) label {
+      color: #155b9a;
+      transform: translateY(-9px) scale(0.7);
+    }
+    .field input:focus, .field input:not(:placeholder-shown) {
+      padding-block: 23px 3px;
+      border-color: transparent;
+      background: var(--field-light);
+    }
+
+    .field input:focus-visible { outline: 2px solid #184c83; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .background-video { display: none; }
+      .field label { transition: none; }
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .visibility {
+      position: absolute;
+      top: 6px;
+      right: 20px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .password:has(input:focus, input:not(:placeholder-shown)) .visibility { color: #263745; }
+    .visibility svg { width: 22px; height: 22px; }
+    .visibility[aria-pressed="true"] .eye-slash { display: none; }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid #f35566;
+      border-radius: 8px;
+      background: #ffe3e6;
+      color: #a8172e;
+      font-size: 14px;
+      line-height: 24px;
+    }
+    .notice:empty { display: none; }
+    .notice:not(:empty)::before {
+      content: "i";
+      flex: 0 0 20px;
+      height: 20px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: #b51e35;
+      color: white;
+      font: bold 14px/20px Georgia, serif;
+      text-align: center;
+    }
+
+    .login-button {
+      height: 56px;
+      padding: 0 22px;
+      border: 1px solid rgb(20 84 148 / 52%);
+      border-radius: 32px;
+      background: var(--button);
+      box-shadow: 0 6px 14px rgb(20 53 84 / 23%);
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      .login-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--button-hover); }
+    }
+    .login-button:not(:disabled, [aria-disabled="true"]):active { background: var(--button-down); }
+    .login-button:disabled { background: var(--button-disabled); cursor: default; }
+    .login-button[aria-disabled="true"] { cursor: default; }
+    .login-label { position: relative; display: inline-block; }
+    .login-button[aria-busy="true"] .login-label::after {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(100% + 8px);
+      width: 15px;
+      height: 15px;
+      margin-block: auto;
+      border: 2px solid rgb(255 255 255 / 38%);
+      border-top-color: white;
+      border-inline-end-color: white;
+      border-radius: 50%;
+      content: '';
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .login-button[aria-busy="true"] .login-label::after { animation: login-spin 680ms linear infinite; }
+    }
+    @keyframes login-spin { to { transform: rotate(1turn); } }
+
+    @media (max-width: 900px) {
+      main { gap: 32px; margin-top: 32px; transform: none; }
+      .intro { padding-top: 58px; }
+      .capabilities { gap: 8px; }
+    }
+    @media (max-width: 680px) {
+      .brand { padding: 20px; }
+      .brand img { width: 145px; height: auto; }
+      main { grid-template-columns: minmax(0, 1fr); max-width: 495px; margin-top: 20px; padding: 0 20px 64px; }
+      .intro { padding-top: 0; }
+      .systems { margin: 16px 0; }
+      .login { padding: 24px; }
+      h2 { margin-bottom: 24px; font-size: 26px; }
+      form { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <video class="background-video" autoplay loop muted playsinline aria-hidden="true"
+    poster="./login-background.png">
+    <source src="./login-background.mp4" type="video/mp4">
+  </video>
+  <header class="brand">
+    <img src="./login-brand.png" alt="太昌电子" width="187" height="60">
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="platform-title">
+      <h1 id="platform-title">一体化集成管理平台</h1>
+      <ul class="systems">
+        <li><strong>统一鉴权平台：</strong>支持各业务系统统一登录、管理和配置</li>
+        <li><strong>车站调防子系统：</strong>在调机端展示作业信息，实时推送预警</li>
+        <li><strong>智能防溜子系统：</strong>支持铁鞋智能上道、状态跟踪和设备运维</li>
+      </ul>
+      <ul class="capabilities">
+        <li>效率分析</li><li>计划编制</li><li>实时跟踪</li><li>人员防护</li><li>调车防护</li>
+      </ul>
+    </section>
+    <section class="login" aria-labelledby="login-title">
+      <h2 id="login-title">用户登录</h2>
+      <form id="login-form" action="./index.html" method="post">
+        <div class="field">
+          <label for="username">用户名</label>
+          <input id="username" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field password">
+          <label for="password">密码</label>
+          <input id="password" type="password" placeholder=" " autocomplete="current-password" required>
+          <button class="visibility" type="button" aria-label="显示密码" aria-pressed="false" aria-controls="password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/>
+              <path class="eye-slash" d="m3 3 18 18"/>
+            </svg>
+          </button>
+        </div>
+        <div id="login-notice" class="notice" role="alert"></div>
+        <button class="login-button" type="submit" disabled><span class="login-label">登录</span></button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const backgroundVideo = document.querySelector('.background-video');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function updateBackgroundPlayback() {
+      backgroundVideo.autoplay = !reducedMotion.matches;
+      if (reducedMotion.matches) backgroundVideo.pause();
+      else backgroundVideo.play().catch(() => {});
+    }
+
+    reducedMotion.addEventListener('change', updateBackgroundPlayback);
+    updateBackgroundPlayback();
+
+    const form = document.querySelector('#login-form');
+    const username = document.querySelector('#username');
+    const password = document.querySelector('#password');
+    const visibility = document.querySelector('.visibility');
+    const notice = document.querySelector('#login-notice');
+    const loginButton = document.querySelector('.login-button');
+    let errorType = '';
+    let submitting = false;
+
+    function updateButton() {
+      loginButton.disabled = !username.value.trim() || !password.value;
+      if (submitting) {
+        loginButton.setAttribute('aria-disabled', 'true');
+        loginButton.setAttribute('aria-busy', 'true');
+      } else {
+        loginButton.removeAttribute('aria-disabled');
+        loginButton.removeAttribute('aria-busy');
+      }
+    }
+
+    function showNotice(type = '', message = '') {
+      errorType = type;
+      notice.textContent = message;
+    }
+
+    function setPasswordVisible(visible) {
+      password.type = visible ? 'text' : 'password';
+      visibility.setAttribute('aria-pressed', String(visible));
+      visibility.setAttribute('aria-label', visible ? '隐藏密码' : '显示密码');
+    }
+
+    username.addEventListener('input', () => {
+      if (!username.value.trim()) {
+        password.value = '';
+        setPasswordVisible(false);
+      }
+      showNotice();
+      updateButton();
+    });
+
+    password.addEventListener('input', () => {
+      if (errorType === 'credentials') showNotice();
+      updateButton();
+    });
+
+    visibility.addEventListener('mousedown', (event) => {
+      if (document.activeElement === password) event.preventDefault();
+    });
+    visibility.addEventListener('click', () => setPasswordVisible(password.type === 'password'));
+
+    form.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 || event.target === visibility) return;
+      event.preventDefault();
+      if (!event.repeat && !submitting && !loginButton.disabled) form.requestSubmit(loginButton);
+    });
+
+    // Local preview only. A real deployment must use the authentication service's result.
+    const failedAttempts = new Map();
+    let confirmedRestrictedAccount = false;
+    async function demoLogin(account, secret) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1000));
+
+      const failures = failedAttempts.get(account) ?? 0;
+      if (failures >= 5 || account === 'locked') return { type: 'locked' };
+      if (account === '12345' && (secret === '12345' || confirmedRestrictedAccount)) {
+        confirmedRestrictedAccount = true;
+        failedAttempts.delete(account);
+        return { type: 'forbidden' };
+      }
+      if (account === '123456' && secret === '123456') {
+        failedAttempts.delete(account);
+        return { type: 'success' };
+      }
+
+      failedAttempts.set(account, failures + 1);
+      const remaining = 4 - failures;
+      return remaining ? { type: 'credentials', remaining } : { type: 'locked' };
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submitting || !username.value.trim() || !password.value) return;
+
+      submitting = true;
+      username.readOnly = true;
+      password.readOnly = true;
+      updateButton();
+      let navigating = false;
+      try {
+        const result = await demoLogin(username.value.trim(), password.value);
+        switch (result.type) {
+          case 'success':
+            window.location.assign(form.action);
+            navigating = true;
+            break;
+          case 'credentials':
+            showNotice('credentials', `账号或密码出错，请重试。剩余尝试次数：${result.remaining}次`);
+            break;
+          case 'locked':
+            showNotice('locked', '账号或密码错误次数过多，请联系管理员解锁账号');
+            break;
+          case 'forbidden':
+            showNotice('forbidden', '您的权限不足，请联系管理员。');
+            break;
+        }
+      } finally {
+        if (!navigating) resetSubmission();
+      }
+    });
+
+    function resetSubmission() {
+      submitting = false;
+      username.readOnly = false;
+      password.readOnly = false;
+      updateButton();
+    }
+
+    window.addEventListener('pageshow', resetSubmission);
+    form.addEventListener('change', updateButton);
+    updateButton();
+  </script>
+  <script>
+    (() => {
+      const logo = document.querySelector('.brand img');
+      if (!logo?.getBoundingClientRect().width || reducedMotion.matches) return;
+
+      const intro = document.createElement('iframe');
+      intro.className = 'brand-intro';
+      intro.src = './logo-intro.html?dock';
+      intro.title = 'Logo 开场动画';
+      intro.setAttribute('aria-hidden', 'true');
+      intro.tabIndex = -1;
+
+      const fallback = window.setTimeout(() => finish(false), 5200);
+
+      function finish(crossfade) {
+        window.clearTimeout(fallback);
+        window.removeEventListener('message', onIntroMessage);
+        document.body.classList.remove('brand-logo-arriving', 'brand-intro-docking');
+        if (crossfade) {
+          const fade = intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
+          fade.finished.then(() => intro.remove());
+        } else {
+          intro.remove();
+        }
+      }
+
+      function onIntroMessage(event) {
+        if (event.source !== intro.contentWindow) return;
+        if (event.data === 'platform-logo-arrived') {
+          finish(true);
+        } else if (event.data === 'platform-logo-ready') {
+          const { left, top, width, height } = logo.getBoundingClientRect();
+          if (!width) {
+            finish(false);
+            return;
+          }
+
+          // Use the visible artwork bounds inside the transparent 300 × 96 logo image.
+          document.body.classList.add('brand-intro-docking');
+          intro.contentWindow.postMessage({
+            type: 'platform-logo-dock',
+            x: left + width * 26 / 300,
+            y: top + height * 19 / 96,
+            width: width * 257 / 300,
+            height: height * 59 / 96
+          }, '*');
+        }
+      }
+
+      window.addEventListener('message', onIntroMessage);
+      document.body.classList.add('brand-logo-arriving');
+      document.body.append(intro);
+    })();
+  </script>
+</body>
+</html>
