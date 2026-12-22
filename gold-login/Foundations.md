@@ -1,6 +1,6 @@
 # 2 基础视觉规范 Foundations
 
-版本 1.4 · 2026-12-22 · 金色主题 · 基础视觉规范
+版本 1.5 · 2026-12-22 · 金色主题 · 基础视觉规范
 
 实测：Figma；参考：金色色彩方案(1).html；已确认项以本版为准；未确认项保留原状态。
 
@@ -59,7 +59,7 @@
 | --color-success-solid | success-600 · #00871C | success-600 · #00871C | 实心状态 |
 | --color-success-solid-hover | success-700 · #006D15 | success-700 · #006D15 | 实心悬停 |
 | --color-success-subtle | success-50 · #EDFBED | success-900 · #003606 | 标签浅底 |
-| --color-deployed-bg | success-200 · #C1EBC0 | success-900 · #003606 | 已部署标签底色 |
+| --color-deployed-bg | success-50 · #EDFBED | success-900 · #003606 | 已部署标签底色 |
 | --color-success-border | success-200 · #C1EBC0 | success-800 · #00520D | 状态描边 |
 | --color-success-text | success-700 · #006D15 | success-300 · #97D796 | 状态文字 |
 | --color-success-icon | success-600 · #00871C | success-400 · #6ABF6C | 状态图标 |
@@ -98,7 +98,7 @@
 | 面板描边 | #DFD8CC | border-subtle；沿用 |
 | 输入聚焦 | #CF7B00 | border-focus；沿用 |
 | 操作文字 | #0057AD | link-action；Figma 已调整 |
-| 已部署 | #006D15 / #C1EBC0 | success-text / deployed-bg；已确认 |
+| 已部署 | #006D15 / #EDFBED | success-text / deployed-bg；最新 Figma 已调整 |
 | 收起侧栏 Flyout | #1B2632；宽 186px（多项），单项最小 80px；外层 8px，项间距 0，标题和选项上下 4px | 可交互；悬停白色 10%，按下白色 20%，文字字重始终为 400，点击后关闭；无持续选中态 |
 | 未部署 | #5A6672 / #EDF1F4 | 保留现有中性状态 |
 | 删除 | #B62438 / #F67E81 | 保留 error 语义；不同交互态分开校验 |
@@ -203,7 +203,7 @@
 | sidebar-group-gap | 16px | 菜单组间距 | 实测 |
 | table-cell-padding | 16px | 表格单元格水平边距 | 实测 |
 | control-padding | 4px 16px | 按钮内边距 | 实测 |
-| module-gap | 16px | 页面模块、容器间距 | 实测 |
+| module-gap | 16px | 常规模块；流程模型工具栏70px，与内容面板紧贴（0px） | 实测 |
 
 ## 2.5 其他基础视觉规范
 
@@ -235,8 +235,8 @@
 | elevation | 0 内容 / 100 固定栏 / 200 下拉 / 300 遮罩 / 400 弹窗 / 500 提示 | z-index 层级 | 建议 |
 | cursor | default / pointer / not-allowed / grab / grabbing / col-resize / row-resize | 普通/点击/禁用/拖拽/调整尺寸 | 建议 |
 | control-height | 32 / 36 / 40px | 表内/工具栏/筛选 | 实测 |
-| table-row | 56px | 默认行高 | 实测 |
-| pagination | 32px；底栏64px | 分页控件 | 实测 |
+| table-row | 56px；行间距16px | 流程模型表头及默认数据行 | 实测 |
+| pagination | 18px图标；底栏50px；间距16px | 流程模型底部分页：每页条数（默认20）、记录范围、首/前/后/末页 | 实测 |
 
 ## 复用 Token · CSS
 
@@ -359,7 +359,7 @@
   --color-success-solid: var(--success-600);
   --color-success-solid-hover: var(--success-700);
   --color-success-subtle: var(--success-50);
-  --color-deployed-bg: var(--success-200);
+  --color-deployed-bg: var(--success-50);
   --color-success-border: var(--success-200);
   --color-success-text: var(--success-700);
   --color-success-icon: var(--success-600);
