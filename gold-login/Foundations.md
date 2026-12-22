@@ -1,6 +1,6 @@
 # 2 基础视觉规范 Foundations
 
-版本 1.3 · 2026-12-22 · 金色主题 · 基础视觉规范
+版本 1.4 · 2026-12-22 · 金色主题 · 基础视觉规范
 
 实测：Figma；参考：金色色彩方案(1).html；已确认项以本版为准；未确认项保留原状态。
 
@@ -169,7 +169,7 @@
 | layout-min | 1280 × 720 | 最小支持窗口；需测试 | 规范已采纳·待实现验证 |
 | sidebar-expanded | 256px | 展开，菜单宽240px | 实测 |
 | sidebar-collapsed | 60px | 完整收起页面与独立稿均为60px | 已核验 |
-| header-height | 72px | 顶栏固定；水平内边距24px | 实测 |
+| header-height | 56px | 展开与收起统一；水平内边距24px；图标24px；内容区从 y=56 开始 | 收起稿实测；展开统一 |
 | content-padding | 24px | 内容区四边 | 实测 |
 | content-width-expanded | 1616px | 1920−256−48 | 实测 |
 | content-width-collapsed | 1812px | 1920−60−48 | 计算 |
@@ -227,7 +227,7 @@
 | icon-color | 继承语义文字色 | 选中/警告可使用语义色 | 建议 |
 | illustration | 半实景扁平；统一品牌色 | 登录、空状态、错误页 | 建议 |
 | image | 原比例；cover 或 contain；加载占位 | 图片不得拉伸；清晰度适配 | 建议 |
-| logo | 72px高容器；折叠仅标志 | 深底反白；不拉伸；留白≥8px | 实测+建议 |
+| logo | 56px高容器；折叠仅标志 | 深底反白；不拉伸；留白≥8px | 实测+建议 |
 | motion-fast | 120ms / ease-out | 悬停、按下 | 建议 |
 | motion-normal | 200ms / ease-in-out | 侧栏展开、下拉 | 建议 |
 | motion-slow | 280ms / ease-out | 弹窗、面板 | 建议 |
@@ -391,7 +391,7 @@
   --font-family-base: "Microsoft YaHei", sans-serif;
   --sidebar-expanded: 256px;
   --sidebar-collapsed: 60px;
-  --header-height: 72px;
+  --header-height: 56px;
   --content-padding: 24px;
   --grid-columns: 12;
   --grid-gutter: 16px;
