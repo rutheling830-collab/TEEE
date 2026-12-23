@@ -146,7 +146,7 @@
 
 | Token | 字号 / 行高 | 字重 | 字距 | 颜色 / 用途 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| font-family-base | Microsoft YaHei | 400 / 700 | — | 中文、英文统一微软雅黑；Figma 暂留现有 Noto Sans SC | 规范已确认·字体待同步 |
+| font-family-base | Microsoft YaHei | 400 / 700 | — | 中文、英文统一微软雅黑； | 规范已确认·字体待同步 |
 | font-family-number | Microsoft YaHei / Arial / sans-serif | 400 / 700 | 0 | 数字等宽；tabular-nums（支持时） | 建议 |
 | type-heading-lg | 24 / 32 | 700 | 0 | text-nav / 系统名 | 实测 |
 | type-heading-md | 20 / 24 | 400 | 0 | text-primary / 页面标签 | 实测 |
@@ -211,7 +211,7 @@
 | space-0 | 0px | 无缝并列 | 实测 |
 | space-2 | 2px | 局部微调 | 实测 |
 | space-4 | 4px | 分页、表内按钮 | 实测 |
-| space-8 | 8px | 菜单图文、按钮间距、小浮层内边距；原10px统一为8px | Figma 已调整 |
+| space-8 | 8px | 菜单图文、按钮间距、小浮层内边距 | 实测 |
 | space-12 | 12px | 输入框水平内边距 | 实测 |
 | space-16 | 16px | 栅格、筛选区、卡片内边距 | 实测 |
 | space-24 | 24px | 页面边距、顶栏边距 | 实测 |
@@ -247,7 +247,7 @@
 | opacity-disabled | 1；使用禁用语义色 | 避免重复降对比度 | 建议 |
 | icon-size | 12 / 16 / 18 / 20 / 24px | 小型控件 12/16；浮层、分页 18；侧栏 20；顶栏 24 | 实测+建议 |
 | page-title-icon | 24px / Navy-800 #2C3B4D | 所有页面标题，统一流程模型标题图标颜色；不影响导航图标 | 已实现 |
-| topbar-large-screen-icon | 24px 图标槽；图形放大 1.25 倍 | 仅补偿大屏显示 SVG 内部留白；按钮尺寸与间距不变 | 已实现 |
+| topbar-large-screen-icon | 24px 图标槽 | 按钮尺寸与间距不变 | 已实现 |
 | icon-stroke | 1.5–2px | 统一线性图标；居中 | 建议 |
 | icon-color | 继承语义文字色 | 选中/警告可使用语义色 | 建议 |
 | illustration | 半实景扁平；统一品牌色 | 登录、空状态、错误页 | 建议 |
