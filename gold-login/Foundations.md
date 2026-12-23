@@ -8,7 +8,7 @@
 
 版本 1.10 修订：依据 Figma Section 53 最新展开/收起稿，表头与数据行统一 60px、无行间距、横向分割线 1px；表头 Navy-50，悬停 Navy-100；页面操作按钮统一 40px，表内删除描边保留 32px 视觉高度，交互热区 40px；标题栏 36px。保留 V1.9 的 Logo、标题图标与其他交互。
 
-**复用原则：** 基础色阶 → 语义 Token → 组件；换主题只修改映射。
+**复用原则：** 基础色阶 → 语义 Token → 组件。唯一维护源为 `tokens.json`；运行 `python build_gold.py` 生成 CSS 和本规范的色彩映射。Frame 实测记录为 V10 基线快照；不作为新主题的实时色值或对比度。
 
 ## 2.1 色彩规范 Color · 色阶
 
@@ -29,7 +29,7 @@
 | --- | --- | --- | --- |
 | --color-bg-page | sand-100 · #F4F0E7 | navy-950 · #0D141D | 页面底 |
 | --color-bg-surface | white · #FFFFFF | navy-900 · #1B2632 | 卡片、面板 |
-| --color-bg-subtle | sand-200 · #EEE9DF | navy-800 · #2C3B4D | 表头、弱强调底 |
+| --color-bg-subtle | sand-200 · #EEE9DF | navy-800 · #2C3B4D | 弱强调底（表头使用 color-table-header） |
 | --color-bg-elevated | white · #FFFFFF | navy-800 · #2C3B4D | 下拉、弹层 |
 | --color-bg-disabled | sand-200 · #EEE9DF | navy-800 · #2C3B4D | 禁用底色 |
 | --color-bg-inverse | navy-900 · #1B2632 | sand-50 · #FAF6EF | 反色容器 |
@@ -49,10 +49,10 @@
 | --color-border-brand | brand-600 · #CF7B00 | brand-400 · #FFB162 | 选中描边 |
 | --color-border-focus | brand-600 · #CF7B00 | brand-400 · #FFB162 | 聚焦环 |
 | --color-input-bg | navy-50 · #F5F7F9 | navy-800 · #2C3B4D | 输入框背景；深色建议 |
-| --color-input-border | sand-300 / 50% · #DFD8CC80 | navy-500 · #738293 | 输入框默认描边；深色建议 |
+| --color-input-border | rgb(from var(--sand-300) r g b / 0.5019607843137255) | navy-500 · #738293 | 输入框默认描边；深色建议 |
 | --color-input-placeholder | navy-600 · #4E5F73 | sand-500 · #AEA38F | 默认占位；浅色已统一，深色建议 |
 | --color-input-placeholder-focus | navy-600 · #4E5F73 | sand-300 · #DFD8CC | 聚焦占位；深色建议 |
-| --color-focus-ring | brand-400 / 50% · #FFB16280 | brand-400 / 50% · #FFB16280 | 2px 输入框外光晕；深色建议 |
+| --color-focus-ring | rgb(from var(--brand-400) r g b / 0.5019607843137255) | rgb(from var(--brand-400) r g b / 0.5019607843137255)（继承浅色，待验证） | 2px 输入框外光晕；深色建议 |
 | --color-brand-default | brand-400 · #FFB162 | brand-400 · #FFB162 | 主按钮 |
 | --color-brand-hover | brand-500 · #F69300 | brand-300 · #FFCA99 | 主按钮悬停 |
 | --color-brand-active | brand-600 · #CF7B00 | brand-200 · #FFDCBB | 主按钮按下 |
@@ -92,8 +92,14 @@
 | --color-info-text | info-700 · #0057AD | info-300 · #9CC7FF | 状态文字 |
 | --color-info-icon | info-600 · #1A73D6 | info-300 · #9CC7FF | 状态图标 |
 | --color-on-info | white · #FFFFFF | white · #FFFFFF | 实心底文字 |
+| --color-overlay | rgb(from var(--navy-950) r g b / .55) | rgba(0,0,0,.65) | 模态遮罩 |
+| --color-nav-hover | rgb(from var(--white) r g b / .10) | rgb(from var(--white) r g b / .10)（继承浅色，待验证） | 导航悬停白色 10% |
+| --color-nav-selected | linear-gradient(270deg, rgba(var(--brand-400-rgb),.20), rgba(var(--brand-400-rgb),.35) 67.308%) | linear-gradient(270deg, rgba(var(--brand-400-rgb),.20), rgba(var(--brand-400-rgb),.35) 67.308%)（继承浅色，待验证） | 导航选中渐变 20%→35%，停点 67.308% |
+| --color-table-header | navy-50 · #F5F7F9 | navy-50 · #F5F7F9（继承浅色，待验证） | 表头（V1.10 最新确认） |
+| --color-table-row-hover | navy-100 · #ECEFF2 | navy-100 · #ECEFF2（继承浅色，待验证） | 表格行悬停 |
+| --color-table-divider | sand-300 · #DFD8CC | sand-300 · #DFD8CC（继承浅色，待验证） | 表格横向分割线 |
 
-## Frame 实测差异与校验
+## Frame 实测差异与校验（V10 基线快照）
 
 本版以 Section 53 为依据。已部署标签采用用户确认的展开稿颜色，并在 Demo V10 中统一展开/收起状态；其余深色映射、设备状态、响应式规则仍待实际验证。微软雅黑为统一字体，Figma 若无法加载则保留既有替代字体。铁路信号仍待确认。
 
@@ -101,7 +107,7 @@
 | --- | --- | --- |
 | 顶栏 / 侧栏 | #1B2632 | 保留深蓝导航 |
 | 分组文字 | #BEC5CD | navy-300；Figma 已调整 |
-| 表头 | #EEE9DF | bg-subtle；Figma 已调整 |
+| 表头 | #F5F7F9 | table-header；V1.10 最新修订 |
 | 面板描边 | #DFD8CC | border-subtle；沿用 |
 | 输入聚焦 | 描边 #CF7B00；1px；外光晕 #FFB16280 / 2px | Section 53；边框与光晕独立 Token |
 | 输入默认 | 背景 #F5F7F9；描边 #DFD8CC 50%；占位 #4E5F73 | 展开稿实测及用户确认；默认与聚焦占位统一 #4E5F73，理论对比度 6.09:1；收起稿节点 364:7784 尚保留旧色 |
@@ -266,6 +272,7 @@
 ## 复用 Token · CSS
 
 ```css
+/* GENERATED from tokens.json — do not edit colors here. */
 :root {
   --white: #FFFFFF;
   --brand-50: #FFF5EC;
@@ -350,6 +357,13 @@
   --info-700: #0057AD;
   --info-800: #004083;
   --info-900: #002A5A;
+  --status-undeployed-bg: #EDF1F4;
+  --status-undeployed-fg: #5A6672;
+  --logo-gradient-start: #FFB162;
+  --logo-gradient-mid: #EA8039;
+  --logo-gradient-end: #A94E30;
+  --logo-mark-fg: #FFFFFF;
+  --brand-400-rgb: 255,177,98;
   --color-bg-page: var(--sand-100);
   --color-bg-surface: var(--white);
   --color-bg-subtle: var(--sand-200);
@@ -372,11 +386,10 @@
   --color-border-brand: var(--brand-600);
   --color-border-focus: var(--brand-600);
   --color-input-bg: var(--navy-50);
-  --color-input-border: color-mix(in srgb, var(--sand-300) 50%, transparent);
+  --color-input-border: rgb(from var(--sand-300) r g b / 0.5019607843137255);
   --color-input-placeholder: var(--navy-600);
   --color-input-placeholder-focus: var(--navy-600);
-  --color-focus-ring: color-mix(in srgb, var(--brand-400) 50%, transparent);
-  --focus-ring-width: 2px;
+  --color-focus-ring: rgb(from var(--brand-400) r g b / 0.5019607843137255);
   --color-brand-default: var(--brand-400);
   --color-brand-hover: var(--brand-500);
   --color-brand-active: var(--brand-600);
@@ -416,39 +429,14 @@
   --color-info-text: var(--info-700);
   --color-info-icon: var(--info-600);
   --color-on-info: var(--white);
-  --color-overlay: rgba(13,20,29,.55);
-  --color-nav-hover: rgba(255,255,255,.10);
-  --color-nav-selected: linear-gradient(270deg, color-mix(in srgb, var(--brand-400) 20%, transparent), color-mix(in srgb, var(--brand-400) 35%, transparent) 67.308%);
-  --font-family-base: "Microsoft YaHei", sans-serif;
-  --sidebar-expanded: 256px;
-  --sidebar-collapsed: 60px;
-  --sidebar-parent-child-gap: 4px;
-  --sidebar-child-width: 232px;
-  --sidebar-child-padding-x: 34px;
-  --flyout-width: 186px;
-  --flyout-title-height: 32px;
-  --flyout-row-height: 36px;
-  --flyout-icon-size: 18px;
+  --color-overlay: rgb(from var(--navy-950) r g b / .55);
+  --color-nav-hover: rgb(from var(--white) r g b / .10);
+  --color-nav-selected: linear-gradient(270deg, rgba(var(--brand-400-rgb),.20), rgba(var(--brand-400-rgb),.35) 67.308%);
   --color-table-header: var(--navy-50);
   --color-table-row-hover: var(--navy-100);
   --color-table-divider: var(--sand-300);
-  --table-row-height: 60px;
-  --table-row-gap: 0px;
-  --control-height: 40px;
-  --page-tab-height: 36px;
-  --header-height: 56px;
-  --content-padding: 24px;
-  --grid-columns: 12;
-  --grid-gutter: 16px;
-  --radius-2: 2px;
-  --radius-4: 4px;
-  --radius-8: 8px;
-  --space-4: 4px;
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-24: 24px;
 }
+
 [data-theme="dark"] {
   --color-bg-page: var(--navy-950);
   --color-bg-surface: var(--navy-900);
@@ -515,5 +503,76 @@
   --color-info-icon: var(--info-300);
   --color-on-info: var(--white);
   --color-overlay: rgba(0,0,0,.65);
+}
+
+:root {
+  --button-primary-bg: var(--color-brand-default);
+  --button-primary-bg-hover: var(--color-brand-hover);
+  --button-primary-fg: var(--color-on-brand);
+  --button-danger-bg: var(--color-error-solid);
+  --button-danger-fg: var(--color-on-error);
+  --input-bg: var(--color-input-bg);
+  --input-fg: var(--color-text-primary);
+  --input-placeholder: var(--color-input-placeholder);
+  --input-border: var(--color-input-border);
+  --input-border-focus: var(--color-border-focus);
+  --input-border-error: var(--color-error-solid);
+  --nav-pressed: rgb(from var(--white) r g b / .20);
+  --nav-selected-border: color-mix(in srgb, var(--brand-400) 50%, transparent);
+  --nav-selected-fg: var(--white);
+  --undeployed-bg: var(--status-undeployed-bg);
+  --undeployed-fg: var(--status-undeployed-fg);
+  --delete-outline: var(--error-400);
+  --navigation-icon: var(--white);
+  --navigation-icon-soft: var(--navy-50);
+  --navigation-arrow: var(--color-text-nav-secondary);
+  --navigation-hover-8bit: rgb(from var(--white) r g b / 0.10196078431372549);
+  --navigation-selected-stroke: var(--brand-400);
+  --navigation-selected-ring: rgba(var(--brand-400-rgb),.5);
+  --popup-shadow: rgb(from var(--navy-950) r g b / .12);
+  --page-title-icon: var(--navy-800);
+  --page-title-underline: var(--color-brand-hover);
+  --secondary-button-fg: var(--brand-700);
+  --primary-button-icon: var(--navy-700);
+  --secondary-button-icon: var(--color-brand-hover);
+  --input-border-v10: var(--color-input-border);
+  --input-focus-ring-v10: var(--color-focus-ring);
+  --pagination-disabled: var(--navy-300);
+  --pagination-arrow: var(--color-text-tertiary);
+  --placeholder-content-fg: var(--navy-500);
+  --navigation-legacy-selected: var(--color-nav-selected);
+  --platform-title-fg: #FCFBFB;
+  --legacy-fly-divider: #506174;
+}
+
+/* Foundations layout (not color tokens) */
+:root {
+  --focus-ring-width: 2px;
+  --font-family-base: "Microsoft YaHei", sans-serif;
+  --sidebar-expanded: 256px;
+  --sidebar-collapsed: 60px;
+  --sidebar-parent-child-gap: 4px;
+  --sidebar-child-width: 232px;
+  --sidebar-child-padding-x: 34px;
+  --flyout-width: 186px;
+  --flyout-title-height: 32px;
+  --flyout-row-height: 36px;
+  --flyout-icon-size: 18px;
+  --table-row-height: 60px;
+  --table-row-gap: 0px;
+  --control-height: 40px;
+  --page-tab-height: 36px;
+  --header-height: 56px;
+  --content-padding: 24px;
+  --grid-columns: 12;
+  --grid-gutter: 16px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
 }
 ```
