@@ -543,6 +543,7 @@
   --navigation-legacy-selected: var(--color-nav-selected);
   --platform-title-fg: #FCFBFB;
   --legacy-fly-divider: #506174;
+  --logo-bg: linear-gradient(180deg, #FFB162 0%, #BC572F 100%);
 }
 
 /* Foundations layout (not color tokens) */
