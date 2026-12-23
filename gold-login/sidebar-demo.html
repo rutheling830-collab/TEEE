@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一体化集成管理平台 · 侧边栏交互 Demo</title>
+<title>一体化集成管理平台 · 侧边栏交互 Demo V7</title>
 <style>
 :root{--nav:#1B2632;--popup:#1B2632;--text:#1B2632;--muted:#BEC5CD;--nav-text:#ECEFF2;--nav-sub:#DADEE3;--gold:#FFB162;--accent:#F69300;--page:#F4F0E7;--surface:#fff;--subtle:#EEE9DF;--border:#DFD8CC;--link:#5B4B28;--active:#A66200;--sidebar:60px;--header:56px;--selected:linear-gradient(90deg,rgba(255,177,98,.2),rgba(255,177,98,.35) 67%);font-family:"Microsoft YaHei",sans-serif;color:var(--text);font-size:14px}
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:var(--page)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #FFB162;outline-offset:2px}button:disabled{cursor:default}button{border:0;background:none;color:inherit}svg{width:20px;height:20px;display:inline-block;flex:none;vertical-align:middle} [hidden]{display:none!important}
@@ -29,7 +29,7 @@
 .tag.success{background:#C1EBC0;color:#006D15}
 .pagination select{appearance:none;padding:0 19px 0 0;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTEiIGhlaWdodD0iOSIgdmlld0JveD0iMCAwIDExIDkiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01LjE5NTMxIDlMLTAuMDAwODM4NDQ3IC05Ljc4Nzk5ZS0wN0wxMC4zOTE1IC03LjAyNzQ2ZS0wOEw1LjE5NTMxIDlaIiBmaWxsPSIjNEU1RjczIi8+Cjwvc3ZnPgo=");background-repeat:no-repeat;background-position:right 8px center;background-size:11px 9px}
 
-/* Section 53 — Figma geometry + Foundations 1.5 */
+/* Section 53 — Figma geometry + Foundations 1.7 / Demo V7 */
 :root{--nav: #1B2632;--gold:#FFB162;--nav-muted:#BEC5CD;--nav-hover:rgba(255,255,255,.10);--nav-pressed:rgba(255,255,255,.20);--focus:#CF7B00;--selected:linear-gradient(270deg,rgba(255,177,98,.20),rgba(255,177,98,.35) 67.308%);--sidebar:60px}
 .platform{line-height:32px;color:#FCFBFB}
 .profile{font-size:16px;font-weight:700;line-height:20px;color:#F5F7F9}
@@ -54,7 +54,7 @@
 .fly-item:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .page-title>span{line-height:24px;min-width:0;width:max(120px,calc((100% - 176px)/12))}
 .field{line-height:20px;border-color:#DFD8CC80;color:#1B2632}
-.field::placeholder{color:#738293;opacity:1}.field:focus::placeholder{color:#4E5F73}
+.field::placeholder{color:#4E5F73;opacity:1}.field:focus::placeholder{color:#4E5F73}
 .field:focus{border-color:#CF7B00;box-shadow:0 0 0 2px #FFB16280;outline:0}
 .btn{line-height:24px;transition:background-color 120ms ease-out,border-color 120ms ease-out}
 .btn.primary:active{background:#CF7B00;border-color:#CF7B00}
