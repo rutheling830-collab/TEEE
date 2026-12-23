@@ -1,12 +1,12 @@
 # 2 基础视觉规范 Foundations
 
-版本 1.9 · 2026-12-23 · 金色主题 · 基础视觉规范
+版本 1.10 · 2026-12-23 · 金色主题 · 基础视觉规范
 
-基准：Figma Section 53（展开、收起、悬浮菜单）；已确认的设计参数同步至 Demo V9 与本规范，深色和未确认业务状态保留原映射。
+基准：Figma Section 53（展开、收起、悬浮菜单）；已确认的设计参数同步至 Demo V10 与本规范，深色和未确认业务状态保留原映射。
 
 [设计稿 Section 53](https://www.figma.com/design/RIKRyGyqVSdwrG45iekfzU/teee?node-id=297-2689)
 
-版本 1.9 修订：保留 V1.8 的 Section 53 展开与收起布局及既有交互规范；按最新反馈校正折叠 Logo 光学居中、大屏显示图标视觉尺寸、统一所有页面标题图标为 Navy-800（#2C3B4D）。Figma 收起稿个别占位实例仍为旧色，Demo 按统一规范实现。
+版本 1.10 修订：依据 Figma Section 53 最新展开/收起稿，表头与数据行统一 60px、无行间距、横向分割线 1px；表头 Navy-50，悬停 Navy-100；页面操作按钮统一 40px，表内删除描边保留 32px 视觉高度，交互热区 40px；标题栏 36px。保留 V1.9 的 Logo、标题图标与其他交互。
 
 **复用原则：** 基础色阶 → 语义 Token → 组件；换主题只修改映射。
 
@@ -95,7 +95,7 @@
 
 ## Frame 实测差异与校验
 
-本版以 Section 53 为依据。已部署标签采用用户确认的展开稿颜色，并在 Demo V9 中统一展开/收起状态；其余深色映射、设备状态、响应式规则仍待实际验证。微软雅黑为统一字体，Figma 若无法加载则保留既有替代字体。铁路信号仍待确认。
+本版以 Section 53 为依据。已部署标签采用用户确认的展开稿颜色，并在 Demo V10 中统一展开/收起状态；其余深色映射、设备状态、响应式规则仍待实际验证。微软雅黑为统一字体，Figma 若无法加载则保留既有替代字体。铁路信号仍待确认。
 
 | 项目 | 当前规范值 / 对比度 | 规范处理 |
 | --- | --- | --- |
@@ -189,19 +189,19 @@
 | grid-col-expanded | 120px | (1616−11×16)/12 | 计算 |
 | grid-col-collapsed | 约136.33px | (1812−11×16)/12 | 计算 |
 | grid-row | auto auto 1fr | 标题、工具栏及内容区；内容区随视口伸缩 | 实测及实现 |
-| tab-height / gap | 48 / 16px | 标题占 1 栅格，距工具栏 16px；1920 展开 120px / 收起 136.33px | 实测及实现 |
-| workflow-toolbar | 70px | 底部单边描边；按钮 127 / 120 / 96px，间距 8px | 实测及实现 |
-| workflow-panel | 840px（1920×1080） | 工具栏下方紧贴；内容自适应视口，分页固定底部 | 实测及实现 |
+| tab-height / gap | 36 / 16px | 标题占 1 栅格，距工具栏 16px；1920 展开 120px / 收起 136.33px | 实测及实现 |
+| workflow-toolbar | 70px | 底部单边描边；按钮高 40px、宽 127 / 120 / 96px，间距 8px | 实测及实现 |
+| workflow-panel | 840px 展开 / 854px 收起（1920×1080） | 工具栏下方紧贴；内容自适应视口，分页固定底部 | 实测及实现 |
 | filter-control | 256 × 40px | 双输入框间距 16px；查询与重置 120 × 40px，间距 16px；左右组对齐 | 实测及实现 |
 | table-column-expanded | 256 / 256 / 256 / 120 / 120 / 256 / 318px | 名称、分类、标识、版本、状态、创建时间、操作；基准值，标题与数据列统一 | 实测及实现 |
-| table-column-collapsed | 289 / 286 / 256 / 150 / 150 / 256 / 391px | 同上；按可用宽度缩放，操作列至少 318px，窄屏表体横向滚动 | 实测及实现 |
-| table-row-gap | 16px | 表头及各数据行高 56px；表格外框 1px；筛选区与表格间距 16px | 实测及实现 |
+| table-column-collapsed | 256 / 256 / 256 / 160 / 160 / 256 / 434px | 同上；四个宽列保持 256px（不足时缩窄），版本/状态随容器宽度 120→160px，操作列填充剩余空间且至少 318px；窄屏表体横向滚动 | 实测及实现 |
+| table-row-gap | 0px | 表头及数据行外层 60px、内层单元格 56px；表格外框与横向分割线 1px #DFD8CC；筛选区与表格间距 16px | 实测及实现 |
 | content-max | 无固定上限 | 随视口伸缩；不整体缩放 | 规范已采纳·待实现验证 |
 | breakpoint-wide | ≥1600px | 默认展开，可手动折叠 | 规范已采纳·待实现验证 |
 | breakpoint-compact | 1280–1599px | 默认折叠，内容重排 | 规范已采纳·待实现验证 |
 | scroll-global | 禁页面横向滚动 | 内容区纵滚；顶栏固定 | 规范已采纳·待实现验证 |
 | scroll-table | 表体独立横/纵滚 | 表头、分页按需固定 | 规范已采纳·待实现验证 |
-| density | 紧凑40 / 默认56 / 宽松64px | 表格行高；默认56实测 | 规范已采纳·待实现验证 |
+| density | 紧凑40 / 默认60 / 宽松64px | 表格行高；默认60实测 | 规范已采纳·待实现验证 |
 | layout-stack | 页面 > 容器 > 浮层 | 浮层不受内容裁切 | 规范已采纳·待实现验证 |
 
 ## 2.4 间距规范 Spacing
@@ -259,9 +259,9 @@
 | motion-reduced | 0ms 或最短过渡 | 减少动态效果偏好 | 建议 |
 | elevation | 0 内容 / 100 固定栏 / 200 下拉 / 300 遮罩 / 400 弹窗 / 500 提示 | z-index 层级 | 建议 |
 | cursor | default / pointer / not-allowed / grab / grabbing / col-resize / row-resize | 普通/点击/禁用/拖拽/调整尺寸 | 建议 |
-| control-height | 32 / 36 / 40px | 表内/工具栏/筛选 | 实测 |
-| table-row | 56px；行间距16px | 流程模型表头及默认数据行 | 实测 |
-| pagination | 18px图标；底栏50px；间距16px | 流程模型底部分页：每页条数（默认20）、实际记录范围（3条为1–3/3）、首/前/后/末页 | 实测 |
+| control-height | 40px | 工具栏、筛选、表内操作及分页控件的交互高度；表内删除描边视觉高度 32px，分页图标 18px | 实测 |
+| table-row | 60px；行间距0px | 流程模型表头 #F5F7F9（Navy-50）、默认数据行白色、悬停 #ECEFF2（Navy-100）；横向分割线 #DFD8CC（Sand-300）；悬停仅在指针或键盘焦点进入行时出现 | 实测 |
+| pagination | 18px图标；40px热区高度；底栏50px；间距16px | 流程模型底部分页：每页条数（默认20）、实际记录范围（3条为1–3/3）、首/前/后/末页 | 实测 |
 
 ## 复用 Token · CSS
 
@@ -429,6 +429,13 @@
   --flyout-title-height: 32px;
   --flyout-row-height: 36px;
   --flyout-icon-size: 18px;
+  --color-table-header: var(--navy-50);
+  --color-table-row-hover: var(--navy-100);
+  --color-table-divider: var(--sand-300);
+  --table-row-height: 60px;
+  --table-row-gap: 0px;
+  --control-height: 40px;
+  --page-tab-height: 36px;
   --header-height: 56px;
   --content-padding: 24px;
   --grid-columns: 12;
