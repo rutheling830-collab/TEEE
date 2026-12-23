@@ -1,10 +1,12 @@
 # 2 基础视觉规范 Foundations
 
-版本 1.5 · 2026-12-22 · 金色主题 · 基础视觉规范
+版本 1.6 · 2026-12-23 · 金色主题 · 基础视觉规范
 
-实测：Figma；参考：金色色彩方案(1).html；已确认项以本版为准；未确认项保留原状态。
+基准：Figma Section 53（展开、收起、悬浮菜单）；已确认的展开稿色值同步至 Demo V6 与本规范，深色和未确认业务状态保留原映射。
 
 [设计稿 Section 53](https://www.figma.com/design/RIKRyGyqVSdwrG45iekfzU/teee?node-id=297-2689)
+
+版本 1.6 修订：浅色操作链接、已部署标签、输入框视态按 Section 53 更新；悬浮菜单规则同步 Demo V6。设计稿与 Demo 中仍有差异的项目已单独标注，非已验证结论。
 
 **复用原则：** 基础色阶 → 语义 Token → 组件；换主题只修改映射。
 
@@ -46,6 +48,11 @@
 | --color-border-strong | sand-600 · #91856B | navy-500 · #738293 | 控件边界 |
 | --color-border-brand | brand-600 · #CF7B00 | brand-400 · #FFB162 | 选中描边 |
 | --color-border-focus | brand-600 · #CF7B00 | brand-400 · #FFB162 | 聚焦环 |
+| --color-input-bg | navy-50 · #F5F7F9 | navy-800 · #2C3B4D | 输入框背景；深色建议 |
+| --color-input-border | sand-300 / 50% · #DFD8CC80 | navy-500 · #738293 | 输入框默认描边；深色建议 |
+| --color-input-placeholder | navy-500 · #738293 | sand-500 · #AEA38F | 默认占位；浅色对比度待优化，深色建议 |
+| --color-input-placeholder-focus | navy-600 · #4E5F73 | sand-300 · #DFD8CC | 聚焦占位；深色建议 |
+| --color-focus-ring | brand-400 / 50% · #FFB16280 | brand-400 / 50% · #FFB16280 | 2px 输入框外光晕；深色建议 |
 | --color-brand-default | brand-400 · #FFB162 | brand-400 · #FFB162 | 主按钮 |
 | --color-brand-hover | brand-500 · #F69300 | brand-300 · #FFCA99 | 主按钮悬停 |
 | --color-brand-active | brand-600 · #CF7B00 | brand-200 · #FFDCBB | 主按钮按下 |
@@ -53,13 +60,13 @@
 | --color-brand-subtle-hover | brand-100 · #FFEBDA | brand-800 · #7B4700 | 选中行悬停 |
 | --color-on-brand | navy-900 · #1B2632 | navy-900 · #1B2632 | 金色底文字 |
 | --color-accent | clay-600 · #A35139 | clay-300 · #EFB4A3 | 辅助强调 |
-| --color-link-action | info-700 · #0057AD | info-300 · #9CC7FF | 表格操作链接 |
+| --color-link-action | sand-800 · #5B4B28 | info-300 · #9CC7FF | 表格操作链接（浅色以 Section 53 为准；深色待验证） |
 | --color-pagination-active | brand-700 · #A66200 | brand-300 · #FFCA99 | 当前页 |
 | --color-on-pagination | white · #FFFFFF | navy-900 · #1B2632 | 当前页文字 |
 | --color-success-solid | success-600 · #00871C | success-600 · #00871C | 实心状态 |
 | --color-success-solid-hover | success-700 · #006D15 | success-700 · #006D15 | 实心悬停 |
 | --color-success-subtle | success-50 · #EDFBED | success-900 · #003606 | 标签浅底 |
-| --color-deployed-bg | success-50 · #EDFBED | success-900 · #003606 | 已部署标签底色 |
+| --color-deployed-bg | success-200 · #C1EBC0 | success-900 · #003606 | 已部署标签底色（浅色统一展开/收起） |
 | --color-success-border | success-200 · #C1EBC0 | success-800 · #00520D | 状态描边 |
 | --color-success-text | success-700 · #006D15 | success-300 · #97D796 | 状态文字 |
 | --color-success-icon | success-600 · #00871C | success-400 · #6ABF6C | 状态图标 |
@@ -88,7 +95,7 @@
 
 ## Frame 实测差异与校验
 
-本次 Figma 已完成色彩及间距校正，收起侧栏宽度已核验。微软雅黑当前编辑环境不可加载，暂保留原稿字体；通过本规范统一后续实现。预警等级、设备状态、深色主题及响应式规则为规范确认，未宣称业务页面或真实运行验证完成。铁路信号仍待确认。
+本版以 Section 53 为依据。已部署标签采用用户确认的展开稿颜色，并在 Demo V6 中统一展开/收起状态；其余深色映射、设备状态、响应式规则仍待实际验证。微软雅黑为统一字体，Figma 若无法加载则保留既有替代字体。铁路信号仍待确认。
 
 | 项目 | 当前规范值 / 对比度 | 规范处理 |
 | --- | --- | --- |
@@ -96,10 +103,13 @@
 | 分组文字 | #BEC5CD | navy-300；Figma 已调整 |
 | 表头 | #EEE9DF | bg-subtle；Figma 已调整 |
 | 面板描边 | #DFD8CC | border-subtle；沿用 |
-| 输入聚焦 | #CF7B00 | border-focus；沿用 |
-| 操作文字 | #0057AD | link-action；Figma 已调整 |
-| 已部署 | #006D15 / #EDFBED | success-text / deployed-bg；最新 Figma 已调整 |
-| 收起侧栏 Flyout | #1B2632；宽 186px（多项），单项最小 80px；外层 8px，项间距 0，标题和选项上下 4px | 可交互；悬停白色 10%，按下白色 20%，文字字重始终为 400，点击后关闭；无持续选中态 |
+| 输入聚焦 | 描边 #CF7B00；1px；外光晕 #FFB16280 / 2px | Section 53；边框与光晕独立 Token |
+| 输入默认 | 背景 #F5F7F9；描边 #DFD8CC 50%；占位 #738293 | Figma 实测；占位对比度 3.66:1，待提升至 4.5:1；聚焦占位 #4E5F73 |
+| 浮层标题 | #738293（Figma），Demo V6 #BEC5CD | 原稿对比度 3.90:1；Demo 修正后 8.80:1，待确认同步 Figma |
+| 父菜单组件渐变 | 主组件存在 30%→60%；当前选中子菜单/收起稿采用 20%→35% | 遵循当前页面选中态，主组件待统一 |
+| 操作文字 | #5B4B28（sand-800） | link-action；白底对比度 8.46:1 |
+| 已部署 | #006D15 / #C1EBC0（success-700 / success-200） | 展开稿确认值；统一收起稿；理论对比度 4.98:1 |
+| 收起侧栏 Flyout | #1B2632；宽 186px（多项），单项最小 80px；外层 8px，项间距 0，标题 32px、选项 36px、上下内边距 8px、图标 18px | 可交互；悬停白色 10%，按下白色 20%，文字字重始终为 400，点击后关闭；无持续选中态 |
 | 未部署 | #5A6672 / #EDF1F4 | 保留现有中性状态 |
 | 删除 | #B62438 / #F67E81 | 保留 error 语义；不同交互态分开校验 |
 | 选中分页 | #A66200 / #FFFFFF | pagination-active；Figma 已调整 |
@@ -116,10 +126,10 @@
 | Default / Hover / Pressed | brand-default / brand-hover / brand-active | 参考 |
 | Selected | brand-subtle + border-brand；导航独立渐变 | 参考 |
 | Disabled | bg-disabled + text-disabled；禁止点击 | 参考 |
-| Focus | border-focus + 3px 外环；键盘可见 | 参考 |
+| Focus | 输入框 1px border-focus + 2px focus-ring，键盘焦点可见；其他控件保留 3px 键盘焦点环建议 | 参考 |
 | 导航默认 | bg-navigation；父/子文字分层 | 实测 |
 | 导航悬停 | 白色 10% 叠加；仅交互项 | 参考 |
-| 导航选中 | brand-400 渐变 20%→35% / 67%停点；50%描边；白字 | 已调整 |
+| 导航选中 | brand-400 渐变 20%→35% / 67.308% 停点（由右向左）；50%描边；白字 | 已调整 |
 | 导航选中改进 | 保留原渐变方向及白字，降低渐变亮度 | 已应用 |
 | 功能状态 | 成功/警告/错误/信息保持语义不变 | 参考 |
 | 设备状态 | 在线 success；离线 neutral；维护 info；故障 error | 规范已确认·业务页面待验证 |
@@ -143,9 +153,10 @@
 | type-heading-sm | 16 / 20 | 700 | 0 | 用户名称、子标题 | 实测 |
 | type-body | 14 / 24 | 400 | 0 | text-secondary / 表格、正文、操作 | 实测 |
 | type-control | 14 / 20 | 400 | 0 | text-primary / 输入框 | 实测 |
-| type-nav | 14 / 20 | 700 / 400 | 0 | 父菜单 / 子菜单 | 实测 |
+| type-nav | 14 / 20 | 700 / 400 | 0 | 父菜单 700 / 子菜单默认 400、选中 700 | 实测 |
 | type-nav-group | 12 / 18 | 700 | 1px | 菜单分组 | 实测 |
-| type-flyout | 12 / 20 | 400 / 700 | 0 | 收起子菜单 | 实测 |
+| type-flyout | 14 / 20 | 400 | 0 | 收起子菜单选项 | 实测 |
+| type-flyout-title | 12 / 16 | 400 | 0 | 浮层标题 | 实测 |
 | type-caption | 12 / 18 | 400 | 0 | 次要说明 | 建议 |
 | type-stat | 32 / 40 | 700 | 0 | 统计数字 | 建议 |
 
@@ -168,7 +179,7 @@
 | layout-base | 1920 × 1080 | 基准画布 | 实测 |
 | layout-min | 1280 × 720 | 最小支持窗口；需测试 | 规范已采纳·待实现验证 |
 | sidebar-expanded | 256px | 展开，菜单宽240px | 实测 |
-| sidebar-collapsed | 60px | 完整收起页面与独立稿均为60px | 已核验 |
+| sidebar-collapsed | 60px | 完整侧栏 60px；Demo 统一菜单热区 44 × 40px，水平居中（Figma 存在 40/44px 两种宽度，待统一组件） | 已核验 |
 | header-height | 56px | 展开与收起统一；水平内边距24px；图标24px；内容区从 y=56 开始 | 收起稿实测；展开统一 |
 | content-padding | 24px | 内容区四边 | 实测 |
 | content-width-expanded | 1616px | 1920−256−48 | 实测 |
@@ -201,6 +212,11 @@
 | space-48 | 48px | 区块留白 | 建议 |
 | form-gap | 16px | 表单项、筛选控件 | 实测 |
 | sidebar-group-gap | 16px | 菜单组间距 | 实测 |
+| sidebar-parent-child-gap | 4px | 父菜单与子菜单间距 | 实测 |
+| sidebar-child-width | 232px | 展开子菜单宽度；父菜单240px | 实测 |
+| sidebar-child-padding-x | 34px | 子菜单内部图标左侧缩进 | 实测 |
+| flyout-row-height | 36px | Demo 统一选项行高；原稿业务组件单行44px待统一 | 已采纳 |
+| flyout-title-height | 32px | 多项悬浮菜单标题行 | 实测 |
 | table-cell-padding | 16px | 表格单元格水平边距 | 实测 |
 | control-padding | 4px 16px | 按钮内边距 | 实测 |
 | module-gap | 16px | 常规模块；流程模型工具栏70px，与内容面板紧贴（0px） | 实测 |
@@ -222,7 +238,7 @@
 | shadow-dialog | 0 12px 32px rgba(13,20,29,.20) | 弹窗 | 建议 |
 | opacity-overlay | 浅0.55 / 深0.65 | 模态遮罩 | 参考 |
 | opacity-disabled | 1；使用禁用语义色 | 避免重复降对比度 | 建议 |
-| icon-size | 12 / 16 / 20 / 24px | 浮层/控件/菜单/顶栏 | 实测+建议 |
+| icon-size | 12 / 16 / 18 / 20 / 24px | 小型控件 12/16；浮层、分页 18；侧栏 20；顶栏 24 | 实测+建议 |
 | icon-stroke | 1.5–2px | 统一线性图标；居中 | 建议 |
 | icon-color | 继承语义文字色 | 选中/警告可使用语义色 | 建议 |
 | illustration | 半实景扁平；统一品牌色 | 登录、空状态、错误页 | 建议 |
@@ -236,7 +252,7 @@
 | cursor | default / pointer / not-allowed / grab / grabbing / col-resize / row-resize | 普通/点击/禁用/拖拽/调整尺寸 | 建议 |
 | control-height | 32 / 36 / 40px | 表内/工具栏/筛选 | 实测 |
 | table-row | 56px；行间距16px | 流程模型表头及默认数据行 | 实测 |
-| pagination | 18px图标；底栏50px；间距16px | 流程模型底部分页：每页条数（默认20）、记录范围、首/前/后/末页 | 实测 |
+| pagination | 18px图标；底栏50px；间距16px | 流程模型底部分页：每页条数（默认20）、实际记录范围（3条为1–3/3）、首/前/后/末页 | 实测 |
 
 ## 复用 Token · CSS
 
@@ -346,6 +362,12 @@
   --color-border-strong: var(--sand-600);
   --color-border-brand: var(--brand-600);
   --color-border-focus: var(--brand-600);
+  --color-input-bg: var(--navy-50);
+  --color-input-border: color-mix(in srgb, var(--sand-300) 50%, transparent);
+  --color-input-placeholder: var(--navy-500);
+  --color-input-placeholder-focus: var(--navy-600);
+  --color-focus-ring: color-mix(in srgb, var(--brand-400) 50%, transparent);
+  --focus-ring-width: 2px;
   --color-brand-default: var(--brand-400);
   --color-brand-hover: var(--brand-500);
   --color-brand-active: var(--brand-600);
@@ -353,13 +375,13 @@
   --color-brand-subtle-hover: var(--brand-100);
   --color-on-brand: var(--navy-900);
   --color-accent: var(--clay-600);
-  --color-link-action: var(--info-700);
+  --color-link-action: var(--sand-800);
   --color-pagination-active: var(--brand-700);
   --color-on-pagination: var(--white);
   --color-success-solid: var(--success-600);
   --color-success-solid-hover: var(--success-700);
   --color-success-subtle: var(--success-50);
-  --color-deployed-bg: var(--success-50);
+  --color-deployed-bg: var(--success-200);
   --color-success-border: var(--success-200);
   --color-success-text: var(--success-700);
   --color-success-icon: var(--success-600);
@@ -387,10 +409,17 @@
   --color-on-info: var(--white);
   --color-overlay: rgba(13,20,29,.55);
   --color-nav-hover: rgba(255,255,255,.10);
-  --color-nav-selected: linear-gradient(90deg, color-mix(in srgb, var(--brand-400) 20%, transparent), color-mix(in srgb, var(--brand-400) 35%, transparent) 67%);
+  --color-nav-selected: linear-gradient(270deg, color-mix(in srgb, var(--brand-400) 20%, transparent), color-mix(in srgb, var(--brand-400) 35%, transparent) 67.308%);
   --font-family-base: "Microsoft YaHei", sans-serif;
   --sidebar-expanded: 256px;
   --sidebar-collapsed: 60px;
+  --sidebar-parent-child-gap: 4px;
+  --sidebar-child-width: 232px;
+  --sidebar-child-padding-x: 34px;
+  --flyout-width: 186px;
+  --flyout-title-height: 32px;
+  --flyout-row-height: 36px;
+  --flyout-icon-size: 18px;
   --header-height: 56px;
   --content-padding: 24px;
   --grid-columns: 12;
@@ -426,6 +455,10 @@
   --color-border-strong: var(--navy-500);
   --color-border-brand: var(--brand-400);
   --color-border-focus: var(--brand-400);
+  --color-input-bg: var(--navy-800);
+  --color-input-border: var(--navy-500);
+  --color-input-placeholder: var(--sand-500);
+  --color-input-placeholder-focus: var(--sand-300);
   --color-brand-default: var(--brand-400);
   --color-brand-hover: var(--brand-300);
   --color-brand-active: var(--brand-200);
@@ -468,4 +501,3 @@
   --color-overlay: rgba(0,0,0,.65);
 }
 ```
-
