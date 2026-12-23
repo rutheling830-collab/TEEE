@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一体化集成管理平台 · 侧边栏交互 Demo V8</title>
+<title>一体化集成管理平台 · 侧边栏交互 Demo V9</title>
 <style>
 :root{--nav:#1B2632;--popup:#1B2632;--text:#1B2632;--muted:#BEC5CD;--nav-text:#ECEFF2;--nav-sub:#DADEE3;--gold:#FFB162;--accent:#F69300;--page:#F4F0E7;--surface:#fff;--subtle:#EEE9DF;--border:#DFD8CC;--link:#5B4B28;--active:#A66200;--sidebar:60px;--header:56px;--selected:linear-gradient(90deg,rgba(255,177,98,.2),rgba(255,177,98,.35) 67%);font-family:"Microsoft YaHei",sans-serif;color:var(--text);font-size:14px}
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:var(--page)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #FFB162;outline-offset:2px}button:disabled{cursor:default}button{border:0;background:none;color:inherit}svg{width:20px;height:20px;display:inline-block;flex:none;vertical-align:middle} [hidden]{display:none!important}
@@ -29,7 +29,7 @@
 .tag.success{background:#C1EBC0;color:#006D15}
 .pagination select{appearance:none;padding:0 19px 0 0;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTEiIGhlaWdodD0iOSIgdmlld0JveD0iMCAwIDExIDkiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01LjE5NTMxIDlMLTAuMDAwODM4NDQ3IC05Ljc4Nzk5ZS0wN0wxMC4zOTE1IC03LjAyNzQ2ZS0wOEw1LjE5NTMxIDlaIiBmaWxsPSIjNEU1RjczIi8+Cjwvc3ZnPgo=");background-repeat:no-repeat;background-position:right 8px center;background-size:11px 9px}
 
-/* Section 53 — Figma geometry + Foundations 1.8 / Demo V8 */
+/* Section 53 — Figma geometry + Foundations 1.9 / Demo V9 */
 :root{--nav: #1B2632;--gold:#FFB162;--nav-muted:#BEC5CD;--nav-hover:rgba(255,255,255,.10);--nav-pressed:rgba(255,255,255,.20);--focus:#CF7B00;--selected:linear-gradient(270deg,rgba(255,177,98,.20),rgba(255,177,98,.35) 67.308%);--sidebar:60px}
 .platform{line-height:32px;color:#FCFBFB}
 .profile{font-size:16px;font-weight:700;line-height:20px;color:#F5F7F9}
@@ -111,6 +111,13 @@ table col:last-child{width:318px}
 @media(max-width:1279px){.filters .field{width:200px;flex-basis:200px}.filters{gap:8px}}
 @media(max-width:900px){.content{padding:16px}.filters .spacer{display:none}.filters{justify-content:flex-start}.filters .field{flex:1 1 200px}}
 
+
+/* V9 — logo optical centering; title icon color and large-screen optical size. */
+:root{--page-title-icon-color:#2C3B4D}
+.app:not(.expanded) .brand .mark{letter-spacing:0;padding:0;transform:translate(-3px,-1px)}
+.top-actions button[aria-label="大屏显示"]>.asset-icon{transform:scale(1.25);transform-origin:center}
+.page-title .icon.title-icon{background-color:var(--page-title-icon-color);-webkit-mask:var(--title-icon-mask) center/contain no-repeat;mask:var(--title-icon-mask) center/contain no-repeat}
+.page-title .title-icon>.asset-icon{visibility:hidden}
 </style></head>
 <body>
 <div class="app" id="app">
@@ -145,7 +152,7 @@ nav.addEventListener('click',e=>{const leaf=e.target.closest('[data-leaf]');if(l
 popup.addEventListener('pointerenter',keepOpen);popup.addEventListener('pointerleave',delayClose);bridge.addEventListener('pointerenter',keepOpen);bridge.addEventListener('pointerleave',delayClose);popup.addEventListener('focusin',keepOpen);popup.addEventListener('focusout',e=>{if(!popup.contains(e.relatedTarget))delayClose()});popup.addEventListener('click',e=>{const b=e.target.closest('[data-fly-leaf]');if(!b)return;suppress=hovered;setSelected(b.dataset.flyLeaf);closePopup()});
 toggle.addEventListener('pointerenter',()=>showPopup(toggle,{name:expanded?'收起侧边栏':'展开侧边栏'},true));toggle.addEventListener('pointerleave',()=>{if(suppress===toggle)suppress=null;closePopup()});toggle.addEventListener('click',()=>{closePopup();expanded=!expanded;syncMode();requestAnimationFrame(()=>{if(toggle.matches(':hover'))showPopup(toggle,{name:expanded?'收起侧边栏':'展开侧边栏'},true)})});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup()});nav.addEventListener('scroll',closePopup);window.addEventListener('resize',closePopup);
 const samples=[['人员定位测试','施工','-','v1',false],['报活','baohuo','-','v1',false],['施工项目管理流程','baohuo','施工项目管理流程','v72',true]];function renderRows(kw='',cat=''){const filtered=samples.filter(r=>(r[0]+r[2]).includes(kw)&&r[1].includes(cat));document.querySelector('#pageRange').textContent=filtered.length?'1-'+filtered.length+'/'+filtered.length:'0-0/0';document.querySelector('#rows').innerHTML=filtered.map(r=>`<tr class="row-gap" aria-hidden="true"><td colspan="7"></td></tr><tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="tag version">${r[3]}</span></td><td><span class="tag ${r[4]?'success':''}">${r[4]?'已部署':'未部署'}</span></td><td>2026-11-10 10:36:35</td><td><div class="row-actions"><button>编辑设计</button><button>查看XML</button><button>导出XML</button><button>部署</button><button class="delete">删除</button></div></td></tr>`).join('')}
-function syncContent(){const workflow=selected==='流程设计';document.querySelector('#pageTitle').innerHTML=(workflow?'<span class="icon">'+asset(expanded?'标签-流程模型':'标签-流程模型收起版')+'</span>':icon(selectedParent()))+(workflow?'流程模型':selected);document.querySelector('#workflowPanel').hidden=!workflow;document.querySelector('#panel').hidden=!workflow;document.querySelector('#toolbar').hidden=!workflow;document.querySelector('#placeholder').hidden=workflow;document.querySelector('#placeholderIcon').innerHTML=icon(selected);document.querySelector('#placeholderTitle').textContent=selected;}
+function syncContent(){const workflow=selected==='流程设计';document.querySelector('#pageTitle').innerHTML=(workflow?'<span class="icon">'+asset(expanded?'标签-流程模型':'标签-流程模型收起版')+'</span>':icon(selectedParent()))+(workflow?'流程模型':selected);const titleGlyph=document.querySelector('#pageTitle .icon .asset-icon');if(titleGlyph){const titleIcon=titleGlyph.parentElement;titleIcon.classList.add('title-icon');titleIcon.style.setProperty('--title-icon-mask','url("'+titleGlyph.getAttribute('src')+'")');}document.querySelector('#workflowPanel').hidden=!workflow;document.querySelector('#panel').hidden=!workflow;document.querySelector('#toolbar').hidden=!workflow;document.querySelector('#placeholder').hidden=workflow;document.querySelector('#placeholderIcon').innerHTML=icon(selected);document.querySelector('#placeholderTitle').textContent=selected;}
 document.querySelector('#filter').addEventListener('submit',e=>{e.preventDefault();renderRows(document.querySelector('#keyword').value,document.querySelector('#category').value)});document.querySelector('#filter').addEventListener('reset',()=>renderRows());document.querySelector('[data-decor="refresh"]').addEventListener('click',()=>renderRows(document.querySelector('#keyword').value,document.querySelector('#category').value));
 document.querySelector('#topActions').innerHTML=['大屏显示','个人工作台','通知提醒','全屏显示','快捷入口'].map(n=>`<button type="button" aria-label="${n}">${asset('顶栏-'+n)}</button>`).join('')+`<button class="profile" aria-label="用户信息">${asset('顶栏-用户')}管理员 <span class="chevron">${asset('顶栏-下拉')}</span></button>`;
 document.querySelector('[data-decor="import"]').innerHTML=asset('工具-导入')+'导入 XML';
