@@ -1,12 +1,12 @@
 # 2 基础视觉规范 Foundations
 
-版本 1.6 · 2026-12-23 · 金色主题 · 基础视觉规范
+版本 1.7 · 2026-12-23 · 金色主题 · 基础视觉规范
 
-基准：Figma Section 53（展开、收起、悬浮菜单）；已确认的展开稿色值同步至 Demo V6 与本规范，深色和未确认业务状态保留原映射。
+基准：Figma Section 53（展开、收起、悬浮菜单）；已确认的设计参数同步至 Demo V7 与本规范，深色和未确认业务状态保留原映射。
 
 [设计稿 Section 53](https://www.figma.com/design/RIKRyGyqVSdwrG45iekfzU/teee?node-id=297-2689)
 
-版本 1.6 修订：浅色操作链接、已部署标签、输入框视态按 Section 53 更新；悬浮菜单规则同步 Demo V6。设计稿与 Demo 中仍有差异的项目已单独标注，非已验证结论。
+版本 1.7 修订：统一输入默认占位、浮层标题、父菜单选中渐变、收起菜单热区及悬浮菜单选项行高；五项规范值均已确认。Figma 收起稿个别占位实例仍为旧色，Demo 按统一规范实现。
 
 **复用原则：** 基础色阶 → 语义 Token → 组件；换主题只修改映射。
 
@@ -50,7 +50,7 @@
 | --color-border-focus | brand-600 · #CF7B00 | brand-400 · #FFB162 | 聚焦环 |
 | --color-input-bg | navy-50 · #F5F7F9 | navy-800 · #2C3B4D | 输入框背景；深色建议 |
 | --color-input-border | sand-300 / 50% · #DFD8CC80 | navy-500 · #738293 | 输入框默认描边；深色建议 |
-| --color-input-placeholder | navy-500 · #738293 | sand-500 · #AEA38F | 默认占位；浅色对比度待优化，深色建议 |
+| --color-input-placeholder | navy-600 · #4E5F73 | sand-500 · #AEA38F | 默认占位；浅色已统一，深色建议 |
 | --color-input-placeholder-focus | navy-600 · #4E5F73 | sand-300 · #DFD8CC | 聚焦占位；深色建议 |
 | --color-focus-ring | brand-400 / 50% · #FFB16280 | brand-400 / 50% · #FFB16280 | 2px 输入框外光晕；深色建议 |
 | --color-brand-default | brand-400 · #FFB162 | brand-400 · #FFB162 | 主按钮 |
@@ -95,7 +95,7 @@
 
 ## Frame 实测差异与校验
 
-本版以 Section 53 为依据。已部署标签采用用户确认的展开稿颜色，并在 Demo V6 中统一展开/收起状态；其余深色映射、设备状态、响应式规则仍待实际验证。微软雅黑为统一字体，Figma 若无法加载则保留既有替代字体。铁路信号仍待确认。
+本版以 Section 53 为依据。已部署标签采用用户确认的展开稿颜色，并在 Demo V7 中统一展开/收起状态；其余深色映射、设备状态、响应式规则仍待实际验证。微软雅黑为统一字体，Figma 若无法加载则保留既有替代字体。铁路信号仍待确认。
 
 | 项目 | 当前规范值 / 对比度 | 规范处理 |
 | --- | --- | --- |
@@ -104,9 +104,9 @@
 | 表头 | #EEE9DF | bg-subtle；Figma 已调整 |
 | 面板描边 | #DFD8CC | border-subtle；沿用 |
 | 输入聚焦 | 描边 #CF7B00；1px；外光晕 #FFB16280 / 2px | Section 53；边框与光晕独立 Token |
-| 输入默认 | 背景 #F5F7F9；描边 #DFD8CC 50%；占位 #738293 | Figma 实测；占位对比度 3.66:1，待提升至 4.5:1；聚焦占位 #4E5F73 |
-| 浮层标题 | #738293（Figma），Demo V6 #BEC5CD | 原稿对比度 3.90:1；Demo 修正后 8.80:1，待确认同步 Figma |
-| 父菜单组件渐变 | 主组件存在 30%→60%；当前选中子菜单/收起稿采用 20%→35% | 遵循当前页面选中态，主组件待统一 |
+| 输入默认 | 背景 #F5F7F9；描边 #DFD8CC 50%；占位 #4E5F73 | 展开稿实测及用户确认；默认与聚焦占位统一 #4E5F73，理论对比度 6.09:1；收起稿节点 364:7784 尚保留旧色 |
+| 浮层标题 | navy-300 · #BEC5CD | Figma 实测；深蓝底理论对比度 8.80:1 |
+| 父菜单组件渐变 | brand-400 渐变 20%→35%；67.308% 停点（由右向左） | 展开及收起选中态实测；规范统一 |
 | 操作文字 | #5B4B28（sand-800） | link-action；白底对比度 8.46:1 |
 | 已部署 | #006D15 / #C1EBC0（success-700 / success-200） | 展开稿确认值；统一收起稿；理论对比度 4.98:1 |
 | 收起侧栏 Flyout | #1B2632；宽 186px（多项），单项最小 80px；外层 8px，项间距 0，标题 32px、选项 36px、上下内边距 8px、图标 18px | 可交互；悬停白色 10%，按下白色 20%，文字字重始终为 400，点击后关闭；无持续选中态 |
@@ -179,7 +179,7 @@
 | layout-base | 1920 × 1080 | 基准画布 | 实测 |
 | layout-min | 1280 × 720 | 最小支持窗口；需测试 | 规范已采纳·待实现验证 |
 | sidebar-expanded | 256px | 展开，菜单宽240px | 实测 |
-| sidebar-collapsed | 60px | 完整侧栏 60px；Demo 统一菜单热区 44 × 40px，水平居中（Figma 存在 40/44px 两种宽度，待统一组件） | 已核验 |
+| sidebar-collapsed | 60px | 完整侧栏 60px；实际页面菜单热区 44 × 40px，水平居中；Figma 收起稿实例实测 | 已核验 |
 | header-height | 56px | 展开与收起统一；水平内边距24px；图标24px；内容区从 y=56 开始 | 收起稿实测；展开统一 |
 | content-padding | 24px | 内容区四边 | 实测 |
 | content-width-expanded | 1616px | 1920−256−48 | 实测 |
@@ -215,7 +215,7 @@
 | sidebar-parent-child-gap | 4px | 父菜单与子菜单间距 | 实测 |
 | sidebar-child-width | 232px | 展开子菜单宽度；父菜单240px | 实测 |
 | sidebar-child-padding-x | 34px | 子菜单内部图标左侧缩进 | 实测 |
-| flyout-row-height | 36px | Demo 统一选项行高；原稿业务组件单行44px待统一 | 已采纳 |
+| flyout-row-height | 36px | Figma 流程、演示功能及单项浮层选项实测 36px；Demo 统一 | 已采纳 |
 | flyout-title-height | 32px | 多项悬浮菜单标题行 | 实测 |
 | table-cell-padding | 16px | 表格单元格水平边距 | 实测 |
 | control-padding | 4px 16px | 按钮内边距 | 实测 |
@@ -364,7 +364,7 @@
   --color-border-focus: var(--brand-600);
   --color-input-bg: var(--navy-50);
   --color-input-border: color-mix(in srgb, var(--sand-300) 50%, transparent);
-  --color-input-placeholder: var(--navy-500);
+  --color-input-placeholder: var(--navy-600);
   --color-input-placeholder-focus: var(--navy-600);
   --color-focus-ring: color-mix(in srgb, var(--brand-400) 50%, transparent);
   --focus-ring-width: 2px;
