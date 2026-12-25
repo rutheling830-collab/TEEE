@@ -548,6 +548,28 @@
 
 /* Foundations layout (not color tokens) */
 :root {
+  --iris-50: #F4F5FF;
+  --iris-100: #E8E8FF;
+  --iris-200: #D0D0F8;
+  --iris-300: #B0AFE9;
+  --iris-400: #8E8AD0;
+  --iris-500: #665FAF;
+  --iris-600: #4E4299;
+  --iris-700: #3E3380;
+  --iris-800: #2F2565;
+  --iris-900: #21194A;
+  --iris-950: #120C30;
+  --mint-50: #EFFCF9;
+  --mint-100: #DBF7F1;
+  --mint-200: #BFF1E6;
+  --mint-300: #9FE9DB;
+  --mint-400: #7EE1CF;
+  --mint-500: #55D6C2;
+  --mint-600: #2EC3B0;
+  --mint-700: #0EA092;
+  --mint-800: #027971;
+  --mint-900: #03504C;
+  --mint-950: #012C2A;
   --focus-ring-width: 2px;
   --font-family-base: "Microsoft YaHei", sans-serif;
   --sidebar-expanded: 256px;
